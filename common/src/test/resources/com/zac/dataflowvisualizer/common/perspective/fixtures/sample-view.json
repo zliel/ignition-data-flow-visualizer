@@ -1,0 +1,152 @@
+{
+  "custom": {},
+  "params": {
+    "udtPath": "[default]Area/MyTag"
+  },
+  "props": {
+    "defaultSize": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Label"
+        },
+        "props": {
+          "text": "Hello"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "tag",
+              "config": {
+                "mode": "direct",
+                "tagPath": "[default]Area/MyTag",
+                "fallbackDelay": 2.5,
+                "bidirectional": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.gauge",
+        "meta": {
+          "name": "Gauge"
+        },
+        "props": {
+          "value": 0
+        },
+        "propConfig": {
+          "props.value": {
+            "binding": {
+              "type": "tag",
+              "config": {
+                "mode": "direct",
+                "tagPath": "[default]Area/GaugeValue",
+                "bidirectional": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "meta": {
+          "name": "Nested"
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Inner"
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "type": "tag",
+                  "config": {
+                    "mode": "indirect",
+                    "tagPath": "{1}/TagName",
+                    "references": {
+                      "1": "{view.params.udtPath}"
+                    }
+                  }
+                }
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Deep"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "path": "view.custom.headline"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.display.table",
+        "meta": {
+          "name": "Table"
+        },
+        "props": {
+          "columns": []
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.rows"
+              }
+            }
+          },
+          "custom.foo[2].bar": {
+            "binding": {
+              "type": "tag",
+              "config": {
+                "mode": "direct",
+                "tagPath": "[default]Area/TableThing"
+              }
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "{view.params.udtPath} != \u0027\u0027"
+              }
+            }
+          },
+          "props.style": {
+            "baseStyle": {
+              "backgroundColor": "#FFFFFF"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

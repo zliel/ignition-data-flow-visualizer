@@ -1,0 +1,33 @@
+# Gradle build output (includes module artifacts)
+build/
+.gradle/
+
+# Packaged modules and phase backups (regenerable / snapshot artifacts)
+*.modl
+backups/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+local.properties
+*.keystore
+*.jks
+
+# Logs and crash dumps
+*.log
+hs_err_pid*
+replay_pid*
