@@ -58,5 +58,8 @@ jobs:
             Commit: ${{ github.sha }}
             Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
-            This is an unsigned module. Install it with `-Dignition.allowunsignedmodules=true`
-            on the gateway, or sign the module before distributing it.
+            This is an unsigned module. Before installing, add a line such as
+            `wrapper.java.additional.7=-Dignition.allowunsignedmodules=true`
+            to the Java Additional Parameters section of `ignition.conf`
+            (use an unused number), then restart the gateway. Or sign the
+            module before distributing it.
