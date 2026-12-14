@@ -86,6 +86,7 @@ need this setting.
 
 ## Use
 
+
 1. In Designer, open **Tools > Data Flow Visualizer**.
 2. Select a tag in the tag browser. The module reads the tag config to get the
    canonical path and source, then scans project resources.
